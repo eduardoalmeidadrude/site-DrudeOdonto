@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contato - Drude Odontologia</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- CSS Externo -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- CSS Interno -->
+    <style>
+        .contact-layout {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+        .contact-info, .contact-form {
+            flex: 1;
+            min-width: 300px;
+        }
+        .contact-info ul {
+            list-style: none;
+        }
+        .contact-info li {
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cabeçalho do Site -->
+    <header class="main-header">
+        <div class="container">
+            <h1 class="logo">Drude Odontologia</h1>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="sobre.html">Sobre Nós</a></li>
+                    <li><a href="servicos.html">Tratamentos</a></li>
+                    <li><a href="galeria.html">Galeria</a></li>
+                    <li><a href="contato.html" class="active">Contato</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main>
+        <section class="page-header" style="background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://placehold.co/1200x400/e74c3c/ffffff?text=Agende+sua+Consulta') center/cover no-repeat;">
+            <div class="container">
+                <h2 style="color: white;">Fale Conosco</h2>
+            </div>
+        </section>
+
+        <section class="contact-section">
+            <div class="container">
+                <h2 class="section-title">Estamos prontos para atendê-lo</h2>
+                <div class="contact-layout">
+                    <div class="contact-info">
+                        <h3>Informações de Contato</h3>
+                        <p>Gostaria de agendar uma avaliação ou tirar alguma dúvida? Use o formulário ou entre em contato pelos nossos canais.</p>
+                        <ul>
+                            <li><strong>Email:</strong> contato@drudeodonto.com.br</li>
+                            <li><strong>Telefone/WhatsApp:</strong> (16) 98765-4321</li>
+                            <li><strong>Endereço:</strong> Rua Barão do Rio Branco, 123 - Centro, Sertãozinho - SP</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="contact-form">
+                        <h3>Envie sua mensagem</h3>
+                        <!-- Adicionado ID ao formulário para o JS encontrar -->
+                        <form id="contact-form">
+                            <div class="form-group">
+                                <label for="name">Nome Completo:</label>
+                                <input type="text" id="name" name="name" placeholder="Seu nome" required minlength="3">
+                            </div>
+                            <div class="form-group">
+                                <label for="email">E-mail:</label>
+                                <input type="email" id="email" name="email" placeholder="seuemail@dominio.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Telefone/WhatsApp:</label>
+                                <input type="tel" id="phone" name="phone" placeholder="(XX) XXXXX-XXXX" pattern="\(\d{2}\)\s\d{4,5}-\d{4}">
+                            </div>
+                            <div class="form-group">
+                                <label for="subject">Assunto:</label>
+                                <select id="subject" name="subject">
+                                    <option value="agendamento">Agendar Consulta</option>
+                                    <option value="duvida">Dúvidas sobre Tratamentos</option>
+                                    <option value="orcamento">Orçamento</option>
+                                    <option value="outro">Outro Assunto</option>
+                                </select>
+                            </div>
+                             <fieldset class="form-group">
+                                <legend>Como prefere ser contatado?</legend>
+                                <label><input type="radio" name="contact-preference" value="whatsapp" checked> WhatsApp</label>
+                                <label><input type="radio" name="contact-preference" value="email"> E-mail</label>
+                            </fieldset>
+                            <div class="form-group">
+                                <label for="message">Mensagem:</label>
+                                <textarea id="message" name="message" rows="5" placeholder="Digite sua mensagem aqui..." required></textarea>
+                            </div>
+                            <!-- Botão agora é type="submit" e será interceptado pelo JS -->
+                            <div class="form-buttons">
+                                <button type="submit" class="cta-button">Enviar</button>
+                                <button type="reset" class="cta-button-secondary">Limpar</button>
+                            </div>
+                            
+                            <!-- Div para mensagens de feedback (Sucesso/Erro) -->
+                            <div id="form-message" class="form-feedback"></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2024 Drude Odontologia. Todos os direitos reservados.</p>
+             <p>Responsável Técnico: Dr. Ricardo Drude - CRO-SP 12345</p>
+        </div>
+    </footer>
+
+    <!-- Importante: O Script Backend como Módulo -->
+    <script type="module" src="main.js"></script>
+
+</body>
+</html>
